@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validEvent(d) {
+      return d.keys().hasAll(['name','date','start','end','note','status','route']) &&
+        d.keys().hasOnly(['name','date','start','end','note','status','route']) &&
+        d.name is string && d.name.size() > 0 && d.name.size() <= 100 &&
+        d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        d.start is string && d.start.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$') &&
+        d.end is string && (d.end == '' || d.end.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')) &&
+        d.note is string && d.note.size() <= 500 &&
+        d.status in ['scheduled','delayed','cancelled','completed'] &&
+        d.route is list && d.route.size() >= 2 && d.route.size() <= 3000;
+    }
+    function notActiveAfter(id) {
+      return !existsAfter(/databases/$(database)/documents/live/current) ||
+        getAfter(/databases/$(database)/documents/live/current).data.active == false ||
+        getAfter(/databases/$(database)/documents/live/current).data.eventId != id;
+    }
+    function validLive(d) {
+      return d.keys().hasAll(['active','eventId','session','lat','lng','accuracy','updatedAt']) &&
+        d.keys().hasOnly(['active','eventId','session','lat','lng','accuracy','updatedAt']) &&
+        d.active is bool && d.eventId is string && d.session is string && d.updatedAt == request.time &&
+        ((d.active == false && d.eventId == '' && d.session == '' && d.lat == null && d.lng == null && d.accuracy == null) ||
+         (d.active == true && d.eventId.size() > 0 && d.session.size() > 0 && d.session.size() <= 100 &&
+          existsAfter(/databases/$(database)/documents/events/$(d.eventId)) &&
+          getAfter(/databases/$(database)/documents/events/$(d.eventId)).data.status in ['scheduled','delayed'] &&
+          ((d.lat == null && d.lng == null && d.accuracy == null) ||
+           (d.lat is number && d.lat >= -90 && d.lat <= 90 && d.lng is number && d.lng >= -180 && d.lng <= 180 && d.accuracy is number && d.accuracy >= 0))));
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /events/{id} {
+      allow read: if true;
+      allow create, update: if admin() && validEvent(request.resource.data) && notActiveAfter(id);
+      allow delete: if admin() && notActiveAfter(id);
+    }
+    match /live/current {
+      allow get: if true;
+      allow create, update: if admin() && validLive(request.resource.data);
+      allow delete: if false;
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}
