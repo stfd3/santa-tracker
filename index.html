@@ -216,10 +216,11 @@ function visibleStaticVisit(e,at=now()){
  }
  return centralWallMs(at)<cutoff;
 }
-function publicMapVisits(list,at=now()){
+function publicMapVisits(list,at=now(),individual=false){
  const routes=list.filter(v=>Array.isArray(v.route)&&v.route.length>1);
  // Static-only dates (or an individually selected stationary visit) show only their own pins.
- // Neighborhood selections retain all unexpired stationary visits across the schedule.
+ // Individual neighborhood selections hide stationary visits; date views retain them.
+ if(individual&&routes.length)return routes;
  const pins=list.length>0&&!routes.length&&list.every(isStaticVisit)?list:sortEvents();
  return [...routes,...pins.filter(v=>visibleStaticVisit(v,at))];
 }
@@ -230,7 +231,7 @@ function dates(){return [...new Set(sortEvents().map(e=>e.date))];}
 function dateEvents(){return sortEvents().filter(e=>e.date===selectedDate);}
 function selectDate(date,manual=true){selectedDate=date;selected=null;manualSelection=manual;drawPublic(true);drawSchedule();}
 function selectVisit(e){selectedDate=e.date;expandedScheduleDate=e.date;selected=e.id;manualSelection=true;drawPublic(true);drawSchedule();$('publicMap').scrollIntoView({behavior:'smooth',block:'center'});}
-function drawPublic(force=false){syncPhotos();const e=currentEvent(), list=e?[e]:dateEvents(), routeList=publicMapVisits(list), activeEvent=events.find(v=>v.id===live?.eventId), activeDate=liveDate(), isFresh=fresh()&&!!activeDate, showLive=isFresh&&selectedDate===activeDate, key=JSON.stringify([selectedDate,selected,routeList.map(v=>[v.id,v.route,v.status,v.name,v.date,v.start,v.end,v.note])]);
+function drawPublic(force=false){syncPhotos();const e=currentEvent(), list=e?[e]:dateEvents(), routeList=publicMapVisits(list,now(),!!e), activeEvent=events.find(v=>v.id===live?.eventId), activeDate=liveDate(), isFresh=fresh()&&!!activeDate, showLive=isFresh&&selectedDate===activeDate, key=JSON.stringify([selectedDate,selected,routeList.map(v=>[v.id,v.route,v.status,v.name,v.date,v.start,v.end,v.note])]);
  $('mapTitle').textContent=e?e.name:selectedDate?dateFmt(selectedDate,{weekday:'long',month:'long',day:'numeric'}):'Santa’s route';$('mapDetail').textContent=e?`${isStaticVisit(e)?"Stationary visit · ":""}${when(e)} CT · ${statusName(e)}${e.note?' · '+e.note:''}`:selectedDate?`${list.length} scheduled visit${list.length===1?'':'s'} · ${list.length&&list.every(isStaticVisit)?'Select a visit above for details.':'Select a neighborhood above for details.'}`:'Choose a scheduled date to see the routes.';
  const badge=$('liveBadge');badge.className='status'+(isFresh?' live':live?.active?' wait':'');badge.textContent=isFresh?'● SANTA IS LIVE':live?.active?'● Waiting for GPS':'● Santa tracking off';$('liveDescription').textContent=isFresh?`${activeEvent?'Currently visiting '+activeEvent.name:'Live on the nightly route'}${showLive?'':' · Select Locate Santa to view'}`:live?.active?'Waiting for a recent GPS location.':'Santa’s live location is currently unavailable.';$('follow').hidden=!isFresh;drawStreet(isFresh);
  $('lastUpdate').textContent=isFresh?`GPS updated ${Math.max(0,Math.floor((now()-stamp(live.updatedAt))/1000))} sec ago`:live?.active?'Waiting for recent GPS':'';
