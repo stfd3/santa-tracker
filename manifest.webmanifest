@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "STFD3 Santa Tracker",
-  "short_name": "STFD3 Santa Tracker",
+  "name": "Santa Tracker",
+  "short_name": "Santa Tracker",
   "description": "Follow Santa and your Lacombe firefighters!",
   "start_url": "./",
   "scope": "./",
