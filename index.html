@@ -203,7 +203,7 @@ function addEndpoints(layer,route){
 }
 function fit(map,route){if(!map||!route.length)return;const bounds=L.latLngBounds(route.map(p=>[p.lat,p.lng]));map.fitBounds(bounds,{padding:[55,55],maxZoom:17});}
 function isStaticVisit(e){return Array.isArray(e?.route)&&e.route.length===1;}
-// Upcoming/ongoing stationary visits stay visible on every public map.
+// Upcoming/ongoing stationary visits expire automatically in Central time.
 // Compare local Central wall-clock times; no end time means the end of that visit date.
 function visibleStaticVisit(e,at=now()){
  if(!isStaticVisit(e)||e.status==='completed'||e.status==='cancelled')return false;
@@ -218,7 +218,10 @@ function visibleStaticVisit(e,at=now()){
 }
 function publicMapVisits(list,at=now()){
  const routes=list.filter(v=>Array.isArray(v.route)&&v.route.length>1);
- return [...routes,...sortEvents().filter(v=>visibleStaticVisit(v,at))];
+ // Static-only dates (or an individually selected stationary visit) show only their own pins.
+ // Neighborhood selections retain all unexpired stationary visits across the schedule.
+ const pins=list.length>0&&!routes.length&&list.every(isStaticVisit)?list:sortEvents();
+ return [...routes,...pins.filter(v=>visibleStaticVisit(v,at))];
 }
 
 function staticVisitPin(layer,p,e=null){const status=e?.status||'scheduled',kind=status==='completed'?' done':status==='cancelled'?' cancelled':'';const pinHtml='<svg viewBox="0 0 48 60" aria-hidden="true" focusable="false"><use href="#seated-santa-visit"/></svg>';const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'stationary-santa-pin'+kind,html:pinHtml,iconSize:[44,55],iconAnchor:[22,53],popupAnchor:[0,-49]}),zIndexOffset:550,title:e?.name||'Stationary Santa visit'}).addTo(layer);if(e){const box=text('div','','static-visit-popup');box.append(text('strong',e.name),text('p','Stationary Santa visit · '+dateFmt(e.date,{weekday:'short',month:'short',day:'numeric'})+' · '+when(e)+' CT'),text('p',statusName(e)));if(e.note)box.append(text('p',e.note));m.bindPopup(box);}return m;}
