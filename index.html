@@ -176,8 +176,8 @@ body[data-page="driver"] #driverStaffSignOut{color:#173e32;background:#fff8e5;bo
 <dialog id="installTrackerDialog" aria-labelledby="installTrackerTitle"><img src="./santa-icon-192.png?v=bayou2026" width="80" height="80" alt="STFD3 Santa Tracker app icon"><h2 id="installTrackerTitle">Take Santa with you!</h2><p>Save the free STFD3 Santa Tracker to your phone’s home screen for quick access to Santa’s live location, schedule and photos.</p><div id="installTrackerHow"></div><div class="actions"><button type="button" id="installTrackerNow" hidden>Install app</button><button type="button" id="installTrackerLater">Maybe later</button></div></dialog>
 <section class="candy-frame date-frame" aria-labelledby="datesTitle"><div class="holiday-inner"><div class="holiday-heading"><div><div class="christmas-countdown-row"><div class="eyebrow">THE CHRISTMAS COUNTDOWN</div><div id="christmasCountdown" class="christmas-countdown" role="timer" aria-label="Days until Christmas in Central time"><span class="count-unit"><b id="christmasDays">--</b><small id="christmasDayLabel">DAYS</small></span></div><span id="christmasGreeting" hidden>Merry Christmas!</span></div><h2 id="datesTitle">Choose a Santa visit date</h2></div><div id="countdownWeather" class="countdown-weather" aria-label="Current weather in Lacombe, Louisiana 70445" data-status="loading"><span id="countdownWeatherIcon" class="weather-symbol" aria-hidden="true">🌤️</span><div><div id="countdownWeatherTemp" class="weather-temp">—°F</div><div id="countdownWeatherCondition" class="weather-condition" role="status">Loading weather…</div></div></div></div><div id="dateTabs" class="date-tabs" aria-label="Scheduled dates"></div><div id="selectedVisits" class="selected-visits" hidden><div id="schedule" class="schedule" aria-live="polite"></div></div><p id="dateSummary" class="date-summary">Santa’s schedule will appear here when published.</p></div></section>
 <section class="xmas-tools" aria-label="North Pole updates"><div class="xmas-status"><strong>🎅 North Pole dispatch</strong><p id="northPoleStatus" aria-live="polite">Preparing for Santa's visit...</p></div><p id="publicAnnouncement" class="xmas-announcement" role="status" hidden></p><div id="xmasEve" hidden><h2>✨ Christmas Eve in Lacombe</h2><p id="eveMessage"></p><p id="eveCountdown" style="font-size:22px;font-weight:800;color:#ffdf95"></p></div></section>
-<section class="candy-frame map-frame" aria-label="Santa tracker"><div class="holiday-inner map-inner"><div class="map-top"><div><div class="eyebrow">FOLLOW THE MAGIC</div><strong id="mapTitle">Santa’s route</strong><div class="muted" id="mapDetail">Choose a scheduled date to see the routes.</div></div><button id="follow" class="follow-btn" hidden>Locate Santa</button></div><div id="visitForecast" class="visit-forecast" aria-label="Forecast near the selected Santa visit start time" aria-live="polite" hidden></div><div class="map-stage"><div id="publicMap" class="map" aria-label="Santa route map"></div><div class="map-overlay" aria-live="polite"><span id="liveBadge" class="status">Tracking off</span><span id="liveDescription">Santa’s live location is currently unavailable.</span></div><div class="street-overlay" aria-live="polite"><small>CURRENT STREET</small><strong id="currentStreet">Waiting for live GPS location…</strong></div></div><div class="map-legend"><span><i class="line"></i> Planned route</span><span><i class="line" style="border-color:#26a853"></i> Completed route</span><span><b class="direction-legend" aria-hidden="true">›</b> Travel direction</span><span><i class="legend-endpoint"></i> Start</span><span><i class="legend-endpoint end"></i> End</span><span><i class="static-legend" aria-hidden="true"><svg viewBox="0 0 48 60" aria-hidden="true" focusable="false"><use href="#seated-santa-visit"/></svg></i> Santa Visit</span><span><i class="legend-santa"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#jolly-santa"/></svg></i> Live Santa</span><span id="lastUpdate" class="muted"></span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"><label for="publicAwake" style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:650"><input id="publicAwake" type="checkbox" checked style="width:17px;height:17px;margin:0;accent-color:#237847"> Keep screen on</label><small id="publicAwakeState" role="status" aria-live="polite"></small></span><span><b aria-hidden="true">&#128247;</b> Community photos — all dates (tap pins)</span><span>Street lookup &amp; road routing: <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a></span></div></div></section>
-<section class="xmas-tools" aria-label="Santa distance and alerts"><details id="arrivalTools"><summary>📍 How far away is Santa? &amp; approaching alerts</summary><div class="actions"><button id="locateMe" type="button">Check my distance / arrival</button><button type="button" id="stopLocation" class="secondary" hidden>Stop using my location</button></div><p id="xmasArrival" role="status">Enable your phone location for an approximate distance and arrival estimate.</p><label>Alert distance<select id="alertRadius"><option value="0.25">¼ mile</option><option value="0.5" selected>½ mile</option><option value="1">1 mile</option></select></label><div class="actions"><button type="button" id="alertToggle" aria-pressed="false">Enable audible alert</button></div><p id="alertState" role="status">Off. Your location stays on this device.</p><p>Keep this tab visible and sound enabled. Alerts use straight-line distance, not a guarantee Santa will pass your location. Arrival estimates exclude stops and emergency calls.</p></details></section>
+<section class="candy-frame map-frame" aria-label="Santa tracker"><div class="holiday-inner map-inner"><div class="map-top"><div><div class="eyebrow">FOLLOW THE MAGIC</div><strong id="mapTitle">Santa’s route</strong><div class="muted" id="mapDetail">Choose a scheduled date to see the routes.</div></div><button id="follow" class="follow-btn" hidden>Locate Santa</button></div><div id="visitForecast" class="visit-forecast" aria-label="Forecast near the selected Santa visit start time" aria-live="polite" hidden></div><div id="santaNearbyBanner" role="alert" hidden style="padding:12px 16px;background:#fff1bf;color:#542a10;border:2px solid #edb64c;border-radius:10px;margin:8px 12px;box-shadow:0 2px 8px #0002"><strong id="santaNearbyTitle" style="display:block;font-size:18px">Santa is nearby!</strong><span id="santaNearbyText"></span><button id="dismissSantaNearby" type="button" class="secondary" style="display:block;width:auto;margin:8px 0 0;padding:6px 12px">Dismiss</button></div><div class="map-stage"><div id="publicMap" class="map" aria-label="Santa route map"></div><div class="map-overlay" aria-live="polite"><span id="liveBadge" class="status">Tracking off</span><span id="liveDescription">Santa’s live location is currently unavailable.</span></div><div class="street-overlay" aria-live="polite"><small>CURRENT STREET</small><strong id="currentStreet">Waiting for live GPS location…</strong></div></div><div class="map-legend"><span><i class="line"></i> Planned route</span><span><i class="line" style="border-color:#26a853"></i> Completed route</span><span><b class="direction-legend" aria-hidden="true">›</b> Travel direction</span><span><i class="legend-endpoint"></i> Start</span><span><i class="legend-endpoint end"></i> End</span><span><i class="static-legend" aria-hidden="true"><svg viewBox="0 0 48 60" aria-hidden="true" focusable="false"><use href="#seated-santa-visit"/></svg></i> Santa Visit</span><span><i class="legend-santa"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#jolly-santa"/></svg></i> Live Santa</span><span id="lastUpdate" class="muted"></span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"><label for="publicAwake" style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:650"><input id="publicAwake" type="checkbox" checked style="width:17px;height:17px;margin:0;accent-color:#237847"> Keep screen on</label><small id="publicAwakeState" role="status" aria-live="polite"></small></span><span><b aria-hidden="true">&#128247;</b> Community photos — all dates (tap pins)</span><span>Street lookup &amp; road routing: <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a></span></div></div></section>
+<section class="xmas-tools" aria-label="Santa distance and alerts"><details id="arrivalTools"><summary>📍 How far away is Santa? &amp; approaching alerts</summary><div class="actions"><button id="locateMe" type="button">Check my distance / arrival</button><button type="button" id="stopLocation" class="secondary" hidden>Stop using my location</button></div><p id="xmasArrival" role="status">Enable your phone location for an approximate distance and arrival estimate.</p><label>Alert distance<select id="alertRadius"><option value="0.25">¼ mile</option><option value="0.5" selected>½ mile</option><option value="1">1 mile</option></select></label><div class="actions"><button type="button" id="alertToggle" aria-pressed="false">Enable approaching alerts</button><button type="button" id="testSantaAlert" class="secondary">Test alert</button><button type="button" id="deviceSantaAlert" class="secondary" aria-pressed="false">Enable phone notifications</button></div><p id="alertState" role="status">Off. Your location stays on this device.</p><p class="fine" id="alertDeviceState" role="status">Phone notifications are optional.</p><p>Keep the tracker open and sound enabled. Alerts use approximate straight-line distance, not a guarantee Santa will pass your location. Phone notifications depend on your device permissions; this is not a background push service.</p></details></section>
 <section class="photo-panel" aria-labelledby="photoHeading"><h2 id="photoHeading">Spotted Santa? Share a photo!</h2><p>Help us capture Christmas in Lacombe. Photos publish immediately on the map and in the gallery.</p><p id="photoAvailability" role="status">Photo uploads are available even when Santa is offline.</p><details id="photoUpload"><summary>Upload a Santa photo</summary><form id="photoForm"><div class="photo-source-choices"><label class="photo-source-button">📷 Take a photo<input type="file" id="photoCamera" accept="image/*" capture="environment"></label><label class="photo-source-button">🖼 Upload from device<input type="file" id="photoFile" accept="image/*"></label></div><p id="photoSelectedName" class="fine" role="status">No photo selected.</p><p id="photoUploadDate" class="fine"></p><p class="fine">Choose the general area where the photo was taken.</p><div class="actions small"><button id="photoUseLocation" class="secondary" type="button">Use my approximate location</button><button id="photoPickMap" class="secondary" type="button">Choose area on map</button></div><p id="photoLocationStatus" class="fine" role="status">Use your phone location if you are still there, or choose an area on the map.</p><label>Caption (optional)<input id="photoCaption" maxlength="100" placeholder="Christmas in Lacombe!"></label><label class="photo-consent"><input id="photoConsent" type="checkbox" required> I have permission to share this photo publicly, including permission from a parent or guardian for any children shown. No private addresses, identifying information or inappropriate content.</label><label class="photo-consent"><input id="photoFacebookConsent" type="checkbox"> I also give STFD3 permission to share this photo and its caption on the department’s public Facebook page after staff review. I have permission from everyone shown, including a parent or guardian for any children. (Optional)</label><p>Photos publish immediately, even when Santa is offline. Map pins show a general area (roughly 50-meter grid), not a home address or exact GPS position. For an older photo, choose its general location on the map instead of using your current location.</p><button id="photoSend" type="submit" disabled>Publish photo</button><p id="photoMessage" role="status" aria-live="polite"></p></form></details><details id="frameTools"><summary>🎄 Create a STFD3 Christmas photo frame</summary><p>Make a keepsake with your own photo or open a community gallery photo and choose Add Christmas frame. All eight designs feature our official STFD3 patch. Save it to your device or share it with family and friends. Nothing is uploaded by this tool.</p><label>Choose a photo<input type="file" id="frameFile" accept="image/*"></label><div class="actions small"><button type="button" class="secondary" id="frameUseUpload">Use selected upload photo</button></div><label>Frame style<select id="frameStyle"><option value="bayou">Bayou Christmas — evergreen &amp; gold</option><option value="candy">Candy cane — red &amp; white</option><option value="night">Christmas lights — midnight blue</option><option value="snow">Winter Wonderland — ice blue &amp; snowflakes</option><option value="gold">Golden Christmas — black &amp; gold stars</option><option value="holly">Holly Jolly — red berries &amp; evergreen</option><option value="suit">Santa's Suit — red velvet &amp; gold buckle</option><option value="fire">Firehouse Christmas — red &amp; gold</option><option value="ginger">Gingerbread Village — warm cocoa &amp; icing</option><option value="ornament">Christmas Ornaments — cranberry &amp; champagne</option><option value="evergreen">Evergreen Garland — pine &amp; red ribbons</option><option value="stars">Silent Night — navy &amp; sparkling stars</option></select></label><canvas id="frameCanvas" hidden aria-label="Preview of framed Santa photo"></canvas><div class="actions small"><a id="frameDownload" download="STFD3-Christmas-2026.jpg" hidden>Save framed photo</a></div><p id="frameState" role="status">Choose a photo to preview your frame.</p></details><details id="photoGallery"><summary id="photoGalleryTitle">Community photo gallery (0)</summary><p id="photoGalleryDate" hidden></p><div id="photoGalleryGrid" class="photo-grid"></div><div class="photo-gallery-nav" id="photoGalleryNav"></div></details></section><p class="fine safety-note">🎁 Times and routes are approximate and subject to weather, emergency calls and operational needs. Please stay on sidewalks or in a safe area and never approach a moving fire apparatus.</p></section>
 <section id="adminView" hidden><div class="section-head"><div><div class="eyebrow green">STFD3 STAFF ONLY</div><h1 class="admin-title">Santa operations</h1></div><div class="actions" style="justify-content:flex-end"><button id="logout" class="secondary" hidden>Sign out</button></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px"><label for="staffAwake" class="awake-option" style="margin:0"><input id="staffAwake" type="checkbox" checked> Keep screen on</label><small id="staffAwakeState" class="fine" role="status" aria-live="polite"></small></div>
 <div id="staffLoginHome"></div><div id="loginPanel" class="panel pad" hidden><h2>Staff sign in</h2><p class="muted">Use your authorized department account.</p><p id="staffConnection" role="status" class="fine">Connecting to Firebase. Please do not enter credentials until connected.</p><form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled>Sign in</button><p id="loginMessage" role="status" aria-live="polite" style="margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600" hidden></p></form></div>
@@ -200,7 +200,7 @@ window.SANTA_CONFIG = {
   zoom: 13,
   tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   tileAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  updateIntervalMs: 1000,
+  updateIntervalMs: 3000,
   staleAfterMs: 60000
 };
 
@@ -414,7 +414,7 @@ function animateSantaMarker(pos,session){
  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
  const distance=distanceMeters({lat:origin.lat,lng:origin.lng},{lat:pos[0],lng:pos[1]});
  if(previousSession!==session||reduce||document.hidden||distance>500||distance<.25){placeSantaMarker(pos);return;}
- const start=performance.now(),duration=850;
+ const start=performance.now(),duration=Math.max(250,C.updateIntervalMs-150);
  const tick=t=>{
   if(!marker||!accuracyCircle||santaMarkerSession!==session){santaAnimationFrame=null;return;}
   const f=Math.max(0,Math.min(1,(t-start)/duration));
@@ -675,6 +675,13 @@ function paintCoverage(bits,g,prev,fix){
  }
  return cells.join('');
 }
+function markMatchedCell(bits,g,hit,accuracy){
+ // A confirmed location on the planned road establishes coverage of that small cell
+ // even when the route loops or the preceding fix could not be matched.
+ if(!hit||accuracy>40||hit.dist>Math.min(28,Math.max(12,accuracy+8)))return bits;
+ const i=Math.min(g.n-1,Math.max(0,Math.floor(hit.along/g.total*g.n)));
+ return bits[i]==='1'?bits:bits.slice(0,i)+'1'+bits.slice(i+1);
+}
 function mergeCoverage(a,b){return [...b].map((bit,i)=>bit==='1'||a[i]==='1'?'1':'0').join('');}
 let autoVisit=null,autoSession='',autoDone=new Set(),autoLastTry=0,autoFlushTimer=null,autoPending=new Map(),autoSaveError='';
 let gpsWriteTail=Promise.resolve();
@@ -691,13 +698,15 @@ async function flushCoverage(){
  autoLastTry=now();progressBusy=true;drawProgress();
  let retry=0;
  try{
-  await serialGpsWrite(()=>{if(ownSession!==session||stopping)throw Error('Broadcast ended.');return backend.coverage(session,id,item.bits,item.complete,item.signature);});
+  const result=await serialGpsWrite(()=>{if(ownSession!==session||stopping)throw Error('Broadcast ended.');return backend.coverage(session,id,item.bits,item.complete,item.signature);});
   if(ownSession!==session)return;
-  if(autoPending.get(id)===item)autoPending.delete(id);
+  if(result?.bits){const current=events.find(v=>v.id===id);if(current&&JSON.stringify(current.route.map(p=>[p.lat,p.lng]))===item.signature){current.routeCoverage=mergeCoverage(coverageBits(current,coverageGeometry(driverRoute(current))),result.bits);if(result.completed)current.status='completed';drawPublic();if(driverAllowed())drawDriver();}}
+  if(autoPending.get(id)===item&&!result?.visitError)autoPending.delete(id);
+  if(result?.visitError)retry=5000;
   autoSaveError='';
-  if(item.complete){autoDone.add(id);autoPending.delete(id);if(autoVisit?.id===id)autoVisit=null;label.textContent=item.name+' automatically completed. Nightly GPS remains live.';}
-  else label.textContent=item.name+': '+item.percent+'% covered — green sections saved to the public map.';
- }catch(err){if(ownSession===session){autoSaveError='Route progress could not be saved: '+safeError(err)+(err?.code==='permission-denied'?'. Check the updated Firestore rules.':'. Retrying.');label.textContent=autoSaveError;retry=10000;}}
+  if(result?.completed||(item.complete&&!result?.visitError)){autoDone.add(id);autoPending.delete(id);if(autoVisit?.id===id)autoVisit=null;label.textContent=item.name+' automatically completed. Nightly GPS remains live.';}
+  else label.textContent=item.name+': '+item.percent+'% covered — green sections saved to the public map.'+(result?.visitError?' Neighborhood status update will retry: '+result.visitError:'');
+ }catch(err){if(ownSession===session){autoSaveError='Route progress not saved to Firebase: '+safeError(err)+(err?.code==='permission-denied'?'. Check the updated Firestore rules.':'. Retrying.');label.textContent=autoSaveError;retry=10000;}}
  finally{progressBusy=false;drawProgress();if(ownSession===session&&autoPending.size)scheduleCoverageSave(retry);}
 }
 async function observeAutoProgress(p){
@@ -713,9 +722,9 @@ async function observeAutoProgress(p){
  const {e,g,signature,hit,prev}=x;
  if(!autoVisit||autoVisit.id!==e.id||autoVisit.signature!==signature)autoVisit={id:e.id,signature,bits:coverageBits(e,g),prev:null};
  const s=autoVisit,point={...fix,along:hit.along};const queued=autoPending.get(e.id);if(queued?.signature===signature)s.bits=mergeCoverage(s.bits,queued.bits);if(s.prev&&point.time<=s.prev.time)return;
- s.bits=mergeCoverage(s.bits,coverageBits(e,g));if(prev&&distanceMeters(prev,point)<3)return;if(prev&&hit.continuous)s.bits=paintCoverage(s.bits,g,prev,point);s.prev=point;
+ s.bits=mergeCoverage(s.bits,coverageBits(e,g));if(prev&&distanceMeters(prev,point)>=3&&hit.continuous)s.bits=paintCoverage(s.bits,g,prev,point);s.bits=markMatchedCell(s.bits,g,hit,accuracy);if(!prev||distanceMeters(prev,point)>=3)s.prev=point;
  const count=s.bits.split('1').length-1,percent=Math.round(count/g.n*100),complete=count===g.n;
- label.textContent=autoSaveError||e.name+': '+percent+'% covered by GPS · accuracy '+Math.round(accuracy)+' m · '+(autoPending.has(e.id)?'saving green sections':hit.continuous?'tracking movement':'GPS matched; waiting for movement')+'.';
+ label.textContent=autoSaveError||e.name+': '+percent+'% covered by GPS · accuracy '+Math.round(accuracy)+' m · '+(autoPending.has(e.id)?'saving green sections':hit.continuous?'tracking movement':'GPS matched; coloring confirmed road sections')+'.';
  const saved=coverageBits(e,g);
  if(s.bits===saved&&!complete)return;
  if(!queued||queued.bits!==s.bits||queued.signature!==signature){autoPending.set(e.id,{bits:s.bits,complete,signature,name:e.name,percent});}
@@ -824,7 +833,7 @@ function gpsHeartbeat(session){
   if(ownSession===session&&!stopping)void sendPosition(p);
  },()=>{if(gpsRequestToken===token)gpsRequestToken=null;},{enableHighAccuracy:true,maximumAge:0,timeout:10000});
 }
-async function goLive(){if(demo||!staff||starting||live?.active)return;const date=$('trackSelect').value;const anchor=sortEvents().find(e=>e.date===date&&['scheduled','delayed'].includes(e.status));if(!date||!anchor)return;if(!navigator.geolocation||!window.isSecureContext){error('GPS needs an HTTPS page and a location-enabled device.');return;}starting=true;$('autoProgressState').textContent='Starting automatic GPS route coloring…';drawTracker();error('');let session;try{const initial=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,maximumAge:0,timeout:20000}));if(!staff)throw Error('Staff session ended.');session='stfd3-'+now()+'-'+uid();ownSession=session;await backend.start(date,anchor.id,session);syncAwake();await sendPosition(initial);watch=navigator.geolocation.watchPosition(p=>{if(ownSession===session&&!stopping)void sendPosition(p);},e=>{if(ownSession===session)error('GPS unavailable: '+e.message+'. Keep the tracker open; stop the broadcast if needed.');},{enableHighAccuracy:true,maximumAge:0,timeout:20000});heartbeat=setInterval(()=>gpsHeartbeat(session),C.updateIntervalMs);}catch(e){if(session&&ownSession===session){try{await backend.stop(session);}catch{}stopLocal();ownSession=null;}error('Could not start GPS: '+safeError(e));}finally{starting=false;drawTracker();}}
+async function goLive(){if(demo||!staff||starting||live?.active)return;const date=$('trackSelect').value;const anchor=sortEvents().find(e=>e.date===date&&['scheduled','delayed'].includes(e.status));if(!date||!anchor)return;if(!navigator.geolocation||!window.isSecureContext){error('GPS needs an HTTPS page and a location-enabled device.');return;}starting=true;$('autoProgressState').textContent='Starting automatic GPS route coloring (3-second updates)…';drawTracker();error('');let session;try{const initial=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,maximumAge:0,timeout:20000}));if(!staff)throw Error('Staff session ended.');session='stfd3-'+now()+'-'+uid();ownSession=session;await backend.start(date,anchor.id,session);syncAwake();await sendPosition(initial);watch=navigator.geolocation.watchPosition(p=>{if(ownSession===session&&!stopping)void sendPosition(p);},e=>{if(ownSession===session)error('GPS unavailable: '+e.message+'. Keep the tracker open; stop the broadcast if needed.');},{enableHighAccuracy:true,maximumAge:0,timeout:20000});heartbeat=setInterval(()=>gpsHeartbeat(session),C.updateIntervalMs);}catch(e){if(session&&ownSession===session){try{await backend.stop(session);}catch{}stopLocal();ownSession=null;}error('Could not start GPS: '+safeError(e));}finally{starting=false;drawTracker();}}
 async function stopLive(){if(demo||!staff||!live?.active||stopping)return;const session=live.session;if(!confirm('Stop sharing Santa’s location for the entire night? Any unfinished visits will remain on the schedule.'))return;stopping=true;drawTracker();try{await backend.stop(session);stopLocal();ownSession=null;error('');}catch(e){error('Could not stop broadcast: '+safeError(e));}finally{stopping=false;drawTracker();}}
 function validateVisitPoints(raw){if($('visitType').value!=='static')return validateRoute(raw);if(!Array.isArray(raw)||raw.length!==1||!validPoint(raw[0]))throw Error('Choose exactly one stationary location on the map.');return raw.map(p=>({lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6)}));}
 function validateRoute(raw){if(!Array.isArray(raw)||raw.length<2||raw.length>MAX_POINTS||raw.some(p=>!validPoint(p)))throw Error(`Route must contain 2–${MAX_POINTS} valid latitude/longitude points.`);return raw.map(p=>({lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6)}));}
@@ -937,7 +946,41 @@ function initFacebookBackend(F,db){
  syncFacebookStaff();
 }
 async function connect(){const base='https://www.gstatic.com/firebasejs/13.4.0/';const [appMod,A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);const app=appMod.initializeApp(C.firebase),auth=A.getAuth(app),db=F.getFirestore(app);const eventRef=id=>F.doc(db,'events',id),liveRef=F.doc(db,'live','current');initPhotoBackend(F,db,liveRef);initXmasBackend(F,db);initVisitorStats(F,db);initFacebookBackend(F,db);
- backend={watchPlan:(date,cb,err)=>F.onSnapshot(F.doc(db,'driverPlans',date),snap=>cb(snap.data()||null),err),publishPlan:(date,data)=>F.setDoc(F.doc(db,'driverPlans',date),data),save:(id,data)=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(l.data()?.active&&l.data().eventId===id)throw Error('Complete the current visit first.');t.set(eventRef(id),data);}),remove:id=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(l.data()?.active&&l.data().eventId===id)throw Error('Complete the current visit first.');t.delete(eventRef(id));}),start:(date,anchorId,session)=>F.runTransaction(db,async t=>{const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(anchorId))]);if(l.data()?.active)throw Error('Another broadcast is already active.');if(!e.exists()||e.data().date!==date||!['scheduled','delayed'].includes(e.data().status))throw Error('Select a date with a scheduled or delayed visit.');t.set(liveRef,{active:true,date,eventId:'',visitStartedAt:null,session,lat:null,lng:null,accuracy:null,updatedAt:F.serverTimestamp()});}),position:(session,p)=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(!l.data()?.active||l.data().session!==session)throw Error('Broadcast ended.');t.update(liveRef,{...p,updatedAt:F.serverTimestamp()});}),stop:session=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(!l.data()?.active||l.data().session!==session)throw Error('Broadcast has already changed.');t.set(liveRef,{active:false,date:'',eventId:'',visitStartedAt:null,session:'',lat:null,lng:null,accuracy:null,updatedAt:F.serverTimestamp()});}),coverage:(session,id,bits,complete,signature)=>F.runTransaction(db,async t=>{const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(id))]);const v=l.data(),visit=e.data();if(!v?.active||v.session!==session||!v.date||!visit||visit.date!==v.date||!['scheduled','delayed'].includes(visit.status))throw Error('Nightly visit changed.');if(JSON.stringify(visit.route.map(p=>[p.lat,p.lng]))!==signature)throw Error('Saved route changed.');const g=coverageGeometry(driverRoute(visit));if(bits.length!==g.n||!/^[01]+$/.test(bits))throw Error('Invalid route coverage.');const merged=mergeCoverage(coverageBits(visit,g),bits);if(complete&&!merged.includes('0')){t.update(eventRef(id),{routeCoverage:merged,status:'completed'});if(v.eventId===id)t.update(liveRef,{eventId:'',visitStartedAt:null});}else{t.update(eventRef(id),{routeCoverage:merged});if(v.eventId!==id)t.update(liveRef,{eventId:id,visitStartedAt:F.serverTimestamp()});}}),progress:(session,id,complete,expectedRoute)=>F.runTransaction(db,async t=>{const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(id))]);const v=l.data(),visit=e.data();if(!v?.active||v.session!==session||!v.date)throw Error('Nightly broadcast has changed.');if(!e.exists()||visit.date!==v.date||!['scheduled','delayed'].includes(visit.status))throw Error('Select an unfinished visit for this date.');if(expectedRoute!==undefined&&JSON.stringify(visit.route.map(p=>[p.lat,p.lng]))!==expectedRoute)throw Error('Saved route changed; confirm progress manually.');if(complete){if(v.eventId&&v.eventId!==id)throw Error('Complete the current visit first.');if(v.eventId===id)t.update(liveRef,{eventId:'',visitStartedAt:null});t.update(eventRef(id),{status:'completed'});}else{if(v.eventId)throw Error('Complete the current visit first.');t.update(liveRef,{eventId:id,visitStartedAt:F.serverTimestamp()});}})};
+ backend={watchPlan:(date,cb,err)=>F.onSnapshot(F.doc(db,'driverPlans',date),snap=>cb(snap.data()||null),err),publishPlan:(date,data)=>F.setDoc(F.doc(db,'driverPlans',date),data),save:(id,data)=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(l.data()?.active&&l.data().eventId===id)throw Error('Complete the current visit first.');t.set(eventRef(id),data);}),remove:id=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(l.data()?.active&&l.data().eventId===id)throw Error('Complete the current visit first.');t.delete(eventRef(id));}),start:(date,anchorId,session)=>F.runTransaction(db,async t=>{const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(anchorId))]);if(l.data()?.active)throw Error('Another broadcast is already active.');if(!e.exists()||e.data().date!==date||!['scheduled','delayed'].includes(e.data().status))throw Error('Select a date with a scheduled or delayed visit.');t.set(liveRef,{active:true,date,eventId:'',visitStartedAt:null,session,lat:null,lng:null,accuracy:null,updatedAt:F.serverTimestamp()});}),position:(session,p)=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(!l.data()?.active||l.data().session!==session)throw Error('Broadcast ended.');t.update(liveRef,{...p,updatedAt:F.serverTimestamp()});}),stop:session=>F.runTransaction(db,async t=>{const l=await t.get(liveRef);if(!l.data()?.active||l.data().session!==session)throw Error('Broadcast has already changed.');t.set(liveRef,{active:false,date:'',eventId:'',visitStartedAt:null,session:'',lat:null,lng:null,accuracy:null,updatedAt:F.serverTimestamp()});}),coverage:async(session,id,bits,complete,signature)=>{
+  // First commit only the traveled sections, independently of visit state.
+  const merged=await F.runTransaction(db,async t=>{
+   const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(id))]);
+   const v=l.data(),visit=e.data();
+   if(!v?.active||v.session!==session||!v.date||!visit||visit.date!==v.date||!['scheduled','delayed','completed'].includes(visit.status))throw Error('Nightly visit changed.');
+   if(JSON.stringify(visit.route.map(p=>[p.lat,p.lng]))!==signature)throw Error('Saved route changed.');
+   const g=coverageGeometry(driverRoute(visit));
+   if(bits.length!==g.n||!/^[01]+$/.test(bits))throw Error('Invalid route coverage.');
+   if(visit.status==='completed')return '1'.repeat(g.n);
+   const next=mergeCoverage(coverageBits(visit,g),bits);
+   if(next!==visit.routeCoverage)t.update(eventRef(id),{routeCoverage:next});
+   return next;
+  });
+  const result={bits:merged,completed:false,visitError:''};
+  // Facebook's neighborhood arrival/completion signals remain on live/current.
+  // If this transaction is rejected, the green sections are already committed.
+  try{
+   result.completed=await F.runTransaction(db,async t=>{
+    const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(id))]);
+    const v=l.data(),visit=e.data();
+    if(!v?.active||v.session!==session||!visit||visit.date!==v.date||JSON.stringify(visit.route.map(p=>[p.lat,p.lng]))!==signature)throw Error('Nightly visit changed.');
+    if(visit.status==='completed')return true;
+    if(!['scheduled','delayed'].includes(visit.status))throw Error('Visit is not active.');
+    if(complete&&!merged.includes('0')){
+     t.update(eventRef(id),{status:'completed'});
+     if(v.eventId===id)t.update(liveRef,{eventId:'',visitStartedAt:null});
+     return true;
+    }
+    if(v.eventId!==id)t.update(liveRef,{eventId:id,visitStartedAt:F.serverTimestamp()});
+    return false;
+   });
+  }catch(e){result.visitError=safeError(e);}
+  return result;
+ },progress:(session,id,complete,expectedRoute)=>F.runTransaction(db,async t=>{const [l,e]=await Promise.all([t.get(liveRef),t.get(eventRef(id))]);const v=l.data(),visit=e.data();if(!v?.active||v.session!==session||!v.date)throw Error('Nightly broadcast has changed.');if(!e.exists()||visit.date!==v.date||!['scheduled','delayed'].includes(visit.status))throw Error('Select an unfinished visit for this date.');if(expectedRoute!==undefined&&JSON.stringify(visit.route.map(p=>[p.lat,p.lng]))!==expectedRoute)throw Error('Saved route changed; confirm progress manually.');if(complete){if(v.eventId&&v.eventId!==id)throw Error('Complete the current visit first.');if(v.eventId===id)t.update(liveRef,{eventId:'',visitStartedAt:null});t.update(eventRef(id),{status:'completed'});}else{if(v.eventId)throw Error('Complete the current visit first.');t.update(liveRef,{eventId:id,visitStartedAt:F.serverTimestamp()});}})};
  F.onSnapshot(F.collection(db,'events'),s=>{events=s.docs.map(d=>({id:d.id,...d.data()}));refresh();},e=>error('Schedule unavailable: '+safeError(e)));F.onSnapshot(liveRef,s=>handleLive(s.data()||null),e=>{gpsStatusFailed=true;drawTracker();error('Live tracking unavailable: '+safeError(e));});
  A.onAuthStateChanged(auth,async user=>{if(authUnsub){authUnsub();authUnsub=null;}if(!user){stopLocal();ownSession=null;setStaff(false);return;}loginMessage('Password accepted. Checking administrator access...');authUnsub=F.onSnapshot(F.doc(db,'admins',user.uid),{includeMetadataChanges:true},s=>{if(!s.exists()&&s.metadata.fromCache){loginMessage('Password accepted. Waiting for Firestore to confirm administrator access...');return;}if(!s.exists()){stopLocal();ownSession=null;setStaff(false);loginMessage('Password accepted, but staff access is missing. In Firestore, create the administrator document with this exact ID: '+user.uid,true);A.signOut(auth).catch(()=>{});}else{loginMessage('');error('');setStaff(true);}},e=>{setStaff(false);loginMessage('Password accepted, but Firestore could not verify administrator access. '+(e.code||'')+' '+safeError(e),true);});});
  $('staffConnection').textContent='Firebase connected. Sign in with your staff account.';$('loginButton').disabled=false;$('loginForm').onsubmit=async e=>{e.preventDefault();const button=$('loginButton');button.disabled=true;button.textContent='Signing in...';loginMessage('Contacting Firebase Authentication...');const slow=setTimeout(()=>loginMessage('Still waiting for Firebase Authentication. Check your internet connection if this continues.'),12000);try{if(auth.currentUser&&!staff){await A.signOut(auth);}await A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);$('password').value='';}catch(err){const code=err.code||'';const hints={'auth/invalid-credential':'Email or password is incorrect, or the account does not exist.','auth/wrong-password':'The password is incorrect.','auth/user-not-found':'The email address is not registered.','auth/operation-not-allowed':'Enable Email/Password sign-in in Firebase Authentication.','auth/network-request-failed':'The browser could not reach Firebase.','auth/too-many-requests':'Too many attempts. Try again later.'};loginMessage('Sign-in failed: '+(hints[code]||safeError(err))+' '+(code?'('+code+')':''),true);}finally{clearTimeout(slow);button.disabled=false;button.textContent='Sign in';}};$('logout').onclick=async()=>{if(ownSession&&live?.active){error('Stop your GPS broadcast before signing out.');return;}try{await A.signOut(auth);}catch(e){error(safeError(e));}};
@@ -971,19 +1014,168 @@ bindGeoKeyCopy('routingKey','copyRoutingKey');
 
 
 // Selected Christmas enhancements. Visitor locations and framed photos stay local.
-let xmasApi=null,announcement='',announcementReady=false,visitorFix=null,visitorWatch=null,alertEnabled=false,alertFired=false,alertSession='',audioCtx=null;
+let xmasApi=null,announcement='',announcementReady=false,visitorFix=null,visitorWatch=null,alertEnabled=false,alertFired=false,alertSession='',audioCtx=null,visitorRefresh=null,visitorRequest=null,deviceAlertEnabled=false,alertAudioPending=false;
 const MILE=1609.344;
 function routePosition(route,q){let total=0,candidates=[];for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],len=distanceMeters(a,b),p=autoProjection(q,a,b);candidates.push({dist:p.dist,along:total+len*p.t,index:i,t:p.t,point:{lat:a.lat+(b.lat-a.lat)*p.t,lng:a.lng+(b.lng-a.lng)*p.t}});total+=len;}candidates.sort((a,b)=>a.dist-b.dist);const best=candidates[0];if(!best)return null;return {...best,total,ambiguous:candidates.some(x=>x.dist<=best.dist+12&&Math.abs(x.along-best.along)>120)};}
 function activeRoutePosition(){if(!fresh()||!live.eventId||!Number.isFinite(live.accuracy)||live.accuracy>50)return null;const e=events.find(x=>x.id===live.eventId);if(!e||e.status==='cancelled')return null;const route=driverRoute(e),p=routePosition(route,live);return p&&p.dist<=45&&!p.ambiguous?{e,route,p}:null;}
 function centralDate(at=now()){const d=new Intl.DateTimeFormat('en-CA',{timeZone:central,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));const m=Object.fromEntries(d.map(x=>[x.type,x.value]));return `${m.year}-${m.month}-${m.day}`;}
 function renderXmas(){if(!photoIsPublic())return;const day=centralDate(),active=activeRoutePosition();$('publicAnnouncement').hidden=!announcement;$('publicAnnouncement').textContent=announcement;const upcoming=sortEvents().filter(e=>['scheduled','delayed'].includes(effectiveStatus(e))&&e.date>=day),past=events.some(e=>effectiveStatus(e)==='completed'&&e.date.slice(0,4)===day.slice(0,4));let message=fresh()?(live.eventId?'Santa is visiting '+(events.find(e=>e.id===live.eventId)?.name||'Lacombe')+'!':'Santa is traveling through Lacombe!'):live?.active?'Santa’s crew is waiting for a fresh GPS signal.':upcoming.length?'The elves are preparing the fire truck for '+dateFmt(upcoming[0].date,{weekday:'long',month:'short',day:'numeric'})+'!':past?'Santa has wrapped up his Lacombe visits. Thank you for the Christmas cheer!':'Santa’s schedule is being prepared.';const eve=day.endsWith('-12-24')&&!live?.active&&!upcoming.some(e=>e.date===day);if(eve)message='Santa is preparing for his Christmas Eve journey!';$('northPoleStatus').textContent=message;$('xmasEve').hidden=!eve;if(eve){$('eveMessage').textContent='Merry Christmas from your Lacombe firefighters! Santa is getting ready for his big journey tonight.';const y=Number(day.slice(0,4)),mins=Math.max(0,Math.ceil((Date.UTC(y,11,25)-centralWallMs(now()))/60000));$('eveCountdown').textContent=`${Math.floor(mins/60)} hours ${mins%60} minutes until Christmas!`;}updateArrival(active);}
-function useVisitorLocation(){if(visitorWatch!==null)return true;if(!navigator.geolocation){$('xmasArrival').textContent='Location is unavailable on this device.';return false;} $('xmasArrival').textContent='Requesting your location…';visitorWatch=navigator.geolocation.watchPosition(p=>{visitorFix={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp};updateArrival(activeRoutePosition());},e=>{if(e.code===1)stopVisitorLocation();$('xmasArrival').textContent='Location unavailable: '+e.message;}, {enableHighAccuracy:true,maximumAge:10000,timeout:20000});$('stopLocation').hidden=false;return true;}
-function stopVisitorLocation(){if(visitorWatch!==null)navigator.geolocation.clearWatch(visitorWatch);visitorWatch=null;visitorFix=null;alertEnabled=false;alertFired=false;$('stopLocation').hidden=true;$('alertToggle').setAttribute('aria-pressed','false');$('alertToggle').textContent='Enable audible alert';$('alertState').textContent='Off. Your location stays on this device.';$('xmasArrival').textContent='Enable your phone location for an approximate distance and arrival estimate.';}
-function updateArrival(active){if(!visitorFix)return;const el=$('xmasArrival');if(now()-visitorFix.time>120000||visitorFix.accuracy>150){el.textContent='Waiting for an accurate, recent phone location.';return;}if(!fresh()){el.textContent='Santa is not sharing a recent GPS location. Check the schedule.';return;}const meters=distanceMeters(visitorFix,live);let msg=`Santa is about ${(meters/MILE).toFixed(2)} miles away (straight line).`;if(active){const target=routePosition(active.route,visitorFix);if(target&&!target.ambiguous&&target.dist<=70&&target.along>=active.p.along){const miles=(target.along-active.p.along)/MILE;const lo=Math.max(1,Math.ceil(miles*6)),hi=Math.max(lo,Math.ceil(miles*12));msg+=` Estimated arrival: ${lo}–${hi} min along the active route (assuming 5–10 mph, excluding stops).`;}else msg+=' Arrival estimate unavailable for your location.';}else msg+=' Arrival estimate available only during a confirmed neighborhood route.';el.textContent=msg;if(alertEnabled){const radius=Number($('alertRadius').value)*MILE;if(alertSession!==live.session){alertSession=live.session;alertFired=false;}if(meters>radius+200)alertFired=false;if(!alertFired&&meters+visitorFix.accuracy+(live.accuracy||0)<=radius){alertFired=true;playAlert();$('alertState').textContent='Santa is nearby! Stay in a safe place and watch for the fire truck.';}}}
-function unlockAudio(){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return false;try{audioCtx=audioCtx||new Audio();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return true;}catch{return false;}}
-function tone(freq,start,duration,volume=.045){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(audioCtx.destination);o.start(start);o.stop(start+duration+.02);}
-function playAlert(){if(!audioCtx)return;const t=audioCtx.currentTime+.02;[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.23,.32,.12));}
-$('locateMe').onclick=useVisitorLocation;$('stopLocation').onclick=stopVisitorLocation;$('alertToggle').onclick=async()=>{if(alertEnabled){alertEnabled=false;$('alertToggle').textContent='Enable audible alert';$('alertToggle').setAttribute('aria-pressed','false');$('alertState').textContent='Alerts off.';return;}if(!unlockAudio()){$('alertState').textContent='Audio is not supported on this device.';return;}try{await audioCtx.resume();}catch{$('alertState').textContent='Unable to enable sound. Try again.';return;}if(audioCtx.state!=='running'||!useVisitorLocation()){$('alertState').textContent='Enable sound and location to use alerts.';return;}alertEnabled=true;alertFired=false;$('alertToggle').textContent='Disable audible alert';$('alertToggle').setAttribute('aria-pressed','true');$('alertState').textContent='Listening for Santa. Keep this tab open and sound enabled.';tone(660,audioCtx.currentTime+.03,.18,.06);updateArrival(activeRoutePosition());};$('alertRadius').onchange=()=>{alertFired=false;updateArrival(activeRoutePosition());};
+function alertStatus(message){const el=$('alertState');if(el.textContent!==message)el.textContent=message;}
+function receiveVisitorFix(p){
+ if(visitorWatch===null)return;
+ const q={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp};
+ if(!validPoint(q)||!Number.isFinite(q.accuracy)||!Number.isFinite(q.time))return;
+ if(!visitorFix||q.time>=visitorFix.time)visitorFix=q;
+ updateArrival(activeRoutePosition());
+}
+function visitorError(e){
+ if(e.code===1){stopVisitorLocation();alertStatus('Location permission denied. Enable precise location in your browser or phone settings, then enable alerts again.');}
+ else if(alertEnabled)alertStatus('Waiting for your phone location. Keep the tracker open and enable precise location.');
+ $('xmasArrival').textContent='Location unavailable: '+e.message;
+}
+function refreshVisitorLocation(){
+ if(visitorWatch===null||document.visibilityState!=='visible'||visitorRequest)return;
+ const token={};visitorRequest=token;
+ navigator.geolocation.getCurrentPosition(p=>{if(visitorRequest===token){visitorRequest=null;receiveVisitorFix(p);}},e=>{if(visitorRequest===token){visitorRequest=null;visitorError(e);}}, {enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+}
+function useVisitorLocation(){
+ if(visitorWatch!==null)return true;
+ if(!navigator.geolocation){$('xmasArrival').textContent='Location is unavailable on this device.';return false;}
+ $('xmasArrival').textContent='Requesting your location…';
+ try{
+  visitorWatch=navigator.geolocation.watchPosition(receiveVisitorFix,visitorError,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  visitorRefresh=setInterval(refreshVisitorLocation,15000);
+  $('stopLocation').hidden=false;
+  return true;
+ }catch(e){$('xmasArrival').textContent='Unable to start location: '+safeError(e);return false;}
+}
+function stopVisitorLocation(){
+ if(visitorWatch!==null)navigator.geolocation.clearWatch(visitorWatch);
+ if(visitorRefresh!==null)clearInterval(visitorRefresh);
+ visitorWatch=null;visitorRefresh=null;visitorRequest=null;visitorFix=null;alertEnabled=false;alertFired=false;alertSession='';alertAudioPending=false;
+ $('stopLocation').hidden=true;$('alertToggle').setAttribute('aria-pressed','false');$('alertToggle').textContent='Enable approaching alerts';$('santaNearbyBanner').hidden=true;
+ alertStatus('Off. Your location stays on this device.');$('xmasArrival').textContent='Enable your phone location for an approximate distance and arrival estimate.';
+}
+function showNearbyBanner(title,message){
+ $('santaNearbyTitle').textContent=title;$('santaNearbyText').textContent=message;$('santaNearbyBanner').hidden=false;
+}
+function notificationPermission(){return typeof window.Notification==='function'?window.Notification.permission:'unsupported';}
+function syncDeviceAlert(){
+ const p=notificationPermission();
+ if(p!=='granted')deviceAlertEnabled=false;
+ $('deviceSantaAlert').setAttribute('aria-pressed',String(deviceAlertEnabled));
+ $('deviceSantaAlert').textContent=deviceAlertEnabled?'Disable phone notifications':'Enable phone notifications';
+ $('alertDeviceState').textContent=deviceAlertEnabled?'Phone notifications enabled while this tracker is running.':p==='denied'?'Phone notifications blocked. Change the tracker’s notification permission in your browser or phone settings.':p==='unsupported'?'Phone notifications unavailable in this browser. On iPhone, try the installed Home Screen app. Sound and on-screen alerts still work.':'Phone notifications are optional; select Enable phone notifications to allow them.';
+}
+async function sendDeviceAlert(title,body,tag){
+ if(!deviceAlertEnabled||notificationPermission()!=='granted')return false;
+ try{
+  const reg=navigator.serviceWorker?await navigator.serviceWorker.getRegistration():null;
+  if(!deviceAlertEnabled||notificationPermission()!=='granted')return false;
+  if(reg?.active&&typeof reg.showNotification==='function')await reg.showNotification(title,{body,tag});
+  else new window.Notification(title,{body,tag});
+  return true;
+ }catch(e){$('alertDeviceState').textContent='Phone notification could not be displayed. Check your device permissions; sound and on-screen alerts remain available.';return false;}
+}
+function updateArrival(active){
+ if(!visitorFix){if(alertEnabled)alertStatus('Alerts enabled — waiting for phone location permission and a GPS fix.');return;}
+ const el=$('xmasArrival'),age=now()-visitorFix.time;
+ if(age>120000||visitorFix.accuracy>150){
+  el.textContent='Waiting for an accurate, recent phone location.';
+  if(alertEnabled)alertStatus('Alerts enabled — waiting for precise location (current accuracy '+Math.round(visitorFix.accuracy)+' m).');
+  return;
+ }
+ if(!fresh()){
+  el.textContent='Santa is not sharing a recent GPS location. Check the schedule.';
+  if(alertEnabled)alertStatus('Alerts enabled — waiting for Santa to go live.');
+  return;
+ }
+ const meters=distanceMeters(visitorFix,live);
+ let msg='Santa is about '+(meters/MILE).toFixed(2)+' miles away (straight line).';
+ if(active){
+  const target=routePosition(active.route,visitorFix);
+  if(target&&!target.ambiguous&&target.dist<=70&&target.along>=active.p.along){
+   const miles=(target.along-active.p.along)/MILE,lo=Math.max(1,Math.ceil(miles*6)),hi=Math.max(lo,Math.ceil(miles*12));
+   msg+=' Estimated arrival: '+lo+'–'+hi+' min along the active route (assuming 5–10 mph, excluding stops).';
+  }else msg+=' Arrival estimate unavailable for your location.';
+ }else msg+=' Arrival estimate available only during a confirmed neighborhood route.';
+ el.textContent=msg;
+ if(!alertEnabled)return;
+ const radius=Number($('alertRadius').value)*MILE;
+ if(alertSession!==live.session){alertSession=live.session;alertFired=false;alertAudioPending=false;}
+ if(meters>radius+150){alertFired=false;alertAudioPending=false;}
+ if(!alertFired&&meters<=radius){
+  alertFired=true;
+  showNearbyBanner('🎅 Santa is nearby!', 'Santa is approximately '+(meters/MILE).toFixed(2)+' miles away. Stay in a safe place and watch for the fire truck.');
+  alertAudioPending=!playAlert();
+  try{navigator.vibrate?.([180,100,180,100,300]);}catch{}
+  void sendDeviceAlert('🎅 Santa is nearby!', 'Santa is approximately '+(meters/MILE).toFixed(2)+' miles away. Watch safely for the fire truck.','stfd3-santa-nearby');
+ }
+ if(alertFired&&meters<=radius+150){
+  if(alertAudioPending&&playAlert())alertAudioPending=false;
+  alertStatus('Santa is nearby! '+(alertAudioPending?'Sound is paused — tap Test alert to restore it.':'Watch safely for the fire truck.'));
+ }else alertStatus('Alerts enabled · Santa '+(meters/MILE).toFixed(2)+' mi away · alert at '+$('alertRadius').value+' mi.'+(audioCtx?.state==='running'?' Sound ready.':' Sound paused; tap Test alert.'));
+}
+async function unlockAudio(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return false;
+ try{
+  if(!audioCtx||audioCtx.state==='closed')audioCtx=new Audio();
+  if(audioCtx.state!=='running')await audioCtx.resume();
+  return audioCtx.state==='running';
+ }catch{return false;}
+}
+function tone(freq,start,duration,volume=.045){
+ if(audioCtx?.state!=='running')return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ o.connect(g);g.connect(audioCtx.destination);o.start(start);o.stop(start+duration+.02);
+}
+function playAlert(){
+ if(audioCtx?.state!=='running')return false;
+ try{const t=audioCtx.currentTime+.02;[784,988,1175,1568,1175,1568].forEach((f,i)=>tone(f,t+i*.26,.30,.24));return true;}catch{return false;}
+}
+$('locateMe').onclick=useVisitorLocation;
+$('stopLocation').onclick=stopVisitorLocation;
+$('dismissSantaNearby').onclick=()=>{$('santaNearbyBanner').hidden=true;};
+$('alertToggle').onclick=async()=>{
+ if(alertEnabled){
+  alertEnabled=false;alertFired=false;alertAudioPending=false;$('alertToggle').textContent='Enable approaching alerts';$('alertToggle').setAttribute('aria-pressed','false');$('santaNearbyBanner').hidden=true;alertStatus('Alerts off.');return;
+ }
+ // Start both permission-sensitive requests directly inside the click.
+ const audioReady=unlockAudio();
+ if(!useVisitorLocation()){alertStatus('Location unavailable. Enable precise location to use alerts.');return;}
+ alertEnabled=true;alertFired=false;alertAudioPending=false;$('alertToggle').textContent='Disable approaching alerts';$('alertToggle').setAttribute('aria-pressed','true');
+ alertStatus('Alerts enabled — waiting for your GPS fix.');
+ const ready=await audioReady;
+ if(!alertEnabled)return;
+ if(ready&&!alertFired)tone(660,audioCtx.currentTime+.03,.18,.12);
+ updateArrival(activeRoutePosition());
+};
+$('alertRadius').onchange=()=>{alertFired=false;alertAudioPending=false;updateArrival(activeRoutePosition());};
+$('testSantaAlert').onclick=async()=>{
+ const ready=await unlockAudio();
+ const played=ready&&playAlert();
+ if(played)alertAudioPending=false;
+ showNearbyBanner('🔔 Test alert','This is only a test. Santa’s actual location has not changed.');
+ try{navigator.vibrate?.([180,100,180]);}catch{}
+ const notified=await sendDeviceAlert('Santa Tracker — test alert','This is a test of your approaching notification.','stfd3-santa-test');
+ alertStatus((played?'Test sound played.':'Sound unavailable — check your volume, silent mode and browser settings.')+(notified?' Phone notification requested.':'')+' '+(alertEnabled?'Approaching alerts remain enabled.':'Enable approaching alerts to monitor Santa.'));
+};
+$('deviceSantaAlert').onclick=async()=>{
+ if(deviceAlertEnabled){deviceAlertEnabled=false;syncDeviceAlert();return;}
+ if(notificationPermission()==='unsupported'){syncDeviceAlert();return;}
+ try{
+  const permission=notificationPermission()==='granted'?'granted':await window.Notification.requestPermission();
+  deviceAlertEnabled=permission==='granted';syncDeviceAlert();
+ }catch(e){$('alertDeviceState').textContent='Phone notification permission could not be requested. Try the installed app or use sound and on-screen alerts.';}
+};
+syncDeviceAlert();
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState!=='visible')return;
+ syncDeviceAlert();refreshVisitorLocation();
+ if(alertEnabled&&audioCtx?.state!=='running'&&audioCtx?.state!=='closed')audioCtx?.resume().then(()=>updateArrival(activeRoutePosition())).catch(()=>{});
+});
 function initXmasBackend(F,db){const msg=F.doc(db,'santaExtras','announcement');xmasApi={announce:message=>F.setDoc(msg,{message,updatedAt:F.serverTimestamp()})};F.onSnapshot(msg,s=>{announcement=s.data()?.message||'';announcementReady=true;$('announcementState').textContent='Announcements connected.';renderXmas();},()=>{announcementReady=false;$('announcementState').textContent='Announcements unavailable. Publish the updated rules.';});}
 async function publishAnnouncement(message){if(!staff||!xmasApi||!announcementReady){$('announcementState').textContent='Sign in and connect before publishing.';return;}$('announcementPublish').disabled=$('announcementClear').disabled=true;try{await xmasApi.announce(message);$('announcementState').textContent=message?'Announcement published.':'Announcement cleared.';if(!message)$('announcementText').value='';}catch(e){$('announcementState').textContent=safeError(e);}finally{$('announcementPublish').disabled=$('announcementClear').disabled=false;}}
 $('announcementForm').onsubmit=e=>{e.preventDefault();publishAnnouncement($('announcementText').value.trim());};$('announcementClear').onclick=()=>publishAnnouncement('');
